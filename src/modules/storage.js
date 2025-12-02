@@ -3,9 +3,15 @@ const DIARY = "Diary";
 export function storeEntry(entry) {
   const entries = loadStorage();
   entries.push(entry);
-  localStorage.setItem(DIARY, entries);
+  writeStorage(entries);
+}
+
+export function writeStorage(entries) {
+  localStorage.setItem(DIARY, JSON.stringify(entries));
 }
 
 export function loadStorage() {
-  return loadStorage.getItem(DIARY);
+  const ret = JSON.parse(localStorage.getItem(DIARY)) ?? [];
+  console.log("ret:", ret);
+  return ret;
 }
